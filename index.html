@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1E4D3B">
+  <title>Bee Kids｜工具平台</title>
+  <link rel="icon" type="image/png" href="純LOGO_透明.png">
+  <style>
+:root {--garden: #1E4D3B;--deep: #133327;--leaf: #2E6B52;--honey: #F5B700;--ink: #1F2F28;--muted: #5A6B62;--paper: #F9FCF6;--line: #D6E3D0;--white: #FFFFFF;--shadow: 0 14px 38px rgba(19, 51, 39, 0.09);}
+* {box-sizing: border-box;}
+body {margin: 0;min-height: 100vh;color: var(--ink);background:radial-gradient(circle at 85% 8%, rgba(245, 183, 0, 0.15), transparent 30%),radial-gradient(circle at 10% 28%, rgba(46, 107, 82, 0.10), transparent 34%),var(--paper);font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;line-height: 1.7;}
+button {font: inherit;}
+input {font: inherit;}
+.topbar {position: sticky;top: 0;z-index: 10;background: rgba(30, 77, 59, 0.96);border-bottom: 1px solid rgba(255, 255, 255, 0.12);backdrop-filter: blur(12px);}
+.topbar-inner {max-width: 1120px;margin: 0 auto;padding: 14px 24px;display: flex;align-items: center;justify-content: space-between;gap: 16px;}
+.brand {display: flex;align-items: center;gap: 11px;color: var(--honey);font-weight: 900;font-size: 20px;line-height: 1.1;}
+.brand img {width: 42px;height: 42px;object-fit: contain;}
+.brand small {display: block;margin-top: 4px;color: #D7E6DC;font-size: 10px;font-weight: 600;letter-spacing: 1.4px;}
+.topbar-actions {display:flex;align-items:center;gap:10px;}
+.topbar-note {color: #E7F2EA;font-size: 13px;font-weight: 600;}
+.settings-open-btn {padding: 8px 14px;border: 1px solid rgba(255,255,255,0.18);border-radius: 10px;background: rgba(255,255,255,0.10);color: #E7F2EA;font-size: 13px;font-weight: 700;}
+.settings-open-btn:hover {background: rgba(255,255,255,0.18);}
+.shell {max-width:1120px;margin:0 auto;padding:34px 24px 50px;}
+.hero {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px;margin-bottom:24px;}
+.kicker {margin-bottom: 8px;color: var(--leaf);font-size: 11px;font-weight: 900;letter-spacing: 2px;text-transform: uppercase;}
+h1 {margin:0;color:var(--garden);font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-0.02em;}
+.hero p {max-width: 670px;margin: 14px 0 0;color: var(--muted);font-size: 16px;}
+.search {width:240px;min-width:0;padding:7px 12px;border:1px solid rgba(255,255,255,0.18);border-radius:10px;background:rgba(255,255,255,0.10);color:var(--white);font-size:12px;line-height:1.4;outline:none;transition:border-color 0.15s,box-shadow 0.15s;}
+.search::placeholder {color:#D7E6DC;}
+.search:focus {border-color: var(--leaf);box-shadow: 0 0 0 3px rgba(46, 107, 82, 0.14);}
+.tool-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.tool-card {display:flex;min-height:150px;flex-direction:column;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,0.94);box-shadow:var(--shadow);text-decoration:none;transition:transform 0.18s ease,box-shadow 0.18s ease,border-color 0.18s ease;}
+.tool-card:hover {transform: translateY(-4px);border-color: #AECAB8;box-shadow: 0 18px 42px rgba(19, 51, 39, 0.14);outline: none;}
+.tool-card:focus-visible {transform: translateY(-4px);border-color: #AECAB8;box-shadow: 0 18px 42px rgba(19, 51, 39, 0.14);outline: none;}
+.card-top {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.tool-icon {display:grid;width:40px;height:40px;place-items:center;border-radius:12px;background:#ECF4E7;color:var(--garden);font-size:20px;}
+.tag {padding: 4px 10px;border-radius: 999px;background: #FFF4CC;color: #775500;font-size: 11px;font-weight: 800;}
+.tool-card h2 {margin:0 0 5px;color:var(--garden);font-size:17px;line-height:1.35;}
+.tool-card p {margin:0;color:var(--muted);font-size:12px;}
+.card-link {margin-top: auto;color: var(--leaf);font-size: 13px;font-weight: 900;}
+.empty {display: none;padding: 34px;border: 1px dashed #BED1C4;border-radius: 18px;color: var(--muted);text-align: center;}
+.settings-panel {position: fixed;top: 0;right: 0;z-index: 50;width: min(460px,100%);height: 100vh;padding: 24px;overflow-y: auto;background: var(--white);box-shadow: -18px 0 55px rgba(19,51,39,0.18);}
+.settings-panel[hidden] {display: none;}
+.settings-head {display: flex;align-items: center;justify-content: space-between;gap: 16px;margin-bottom: 22px;}
+.settings-head h2 {margin: 0;color: var(--garden);font-size: 24px;}
+.settings-close-btn {width: 36px;height: 36px;border: 0;border-radius: 10px;background: #ECF4E7;color: var(--garden);font-size: 18px;}
+.settings-section {margin-top: 26px;padding-top: 22px;border-top: 1px solid var(--line);}
+.settings-section h3 {margin: 0 0 12px;color: var(--garden);font-size: 16px;}
+.settings-help {margin: 0 0 16px;color: var(--muted);font-size: 12px;}
+.tool-settings-list {display: grid;gap: 10px;}
+.tool-setting-row {display: flex;align-items: center;justify-content: space-between;gap: 12px;padding: 12px 14px;border: 1px solid var(--line);border-radius: 12px;background: var(--paper);}
+.tool-setting-name {font-weight: 800;color: var(--garden);}
+.tool-setting-url {display: block;margin-top: 2px;color: var(--muted);font-size: 11px;word-break: break-all;}
+.tool-toggle {width: 44px;height: 24px;accent-color: var(--leaf);}
+.add-tool-form {display: grid;gap: 12px;}
+.form-field {display: grid;gap: 5px;color: var(--muted);font-size: 12px;font-weight: 700;}
+.form-field input {width: 100%;padding: 10px 12px;border: 1px solid var(--line);border-radius: 10px;background: var(--white);color: var(--ink);outline: none;}
+.form-field input:focus {border-color: var(--leaf);box-shadow: 0 0 0 3px rgba(46,107,82,0.14);}
+.add-tool-btn {padding: 11px 16px;border: 0;border-radius: 11px;background: var(--garden);color: var(--white);font-weight: 800;}
+.settings-status {min-height: 22px;margin: 10px 0 0;color: var(--leaf);font-size: 12px;font-weight: 700;}
+footer {padding: 26px 24px;border-top: 1px solid var(--line);color: var(--muted);text-align: center;font-size: 12px;}
+@media (max-width: 760px) {
+  .topbar-note {display: none;}
+  .topbar-inner {align-items:flex-start;flex-wrap:wrap;}
+  .topbar-actions {width:100%;}
+  .search {flex:1;width:auto;}
+  .shell {padding: 38px 16px 64px;}
+  .hero {grid-template-columns: 1fr;}
+  .tool-grid {grid-template-columns: 1fr;}
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="純LOGO_透明.png" alt="Bee Kids Logo">
+        <span>
+          Bee Kids
+          <small>TOOL PLATFORM</small>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <input id="toolSearch" class="search" type="search" placeholder="搜尋工具名稱或用途…" aria-label="搜尋工具">
+        <button type="button" id="settingsOpenBtn" class="settings-open-btn">工具設定</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="kicker">Bee Kids Tools</div>
+        <h1>工具平台</h1>
+        <p>把常用工具集中在同一個入口，點選卡片即可快速前往。</p>
+      </div>
+    </section>
+
+    <section id="toolGrid" class="tool-grid" aria-label="工具列表"></section>
+    <div id="emptyState" class="empty">找不到符合的工具</div>
+  </main>
+
+  <footer>Bee Kids｜工具平台</footer>
+
+  <aside id="settingsPanel" class="settings-panel" hidden aria-label="工具設定">
+    <div class="settings-head">
+      <h2>工具設定</h2>
+      <button type="button" id="settingsCloseBtn" class="settings-close-btn" aria-label="關閉設定">✕</button>
+    </div>
+
+    <section class="settings-section">
+      <h3>開啟或關閉工具</h3>
+      <p class="settings-help">關閉後，工具卡片會從首頁隱藏；設定會保留在此瀏覽器。</p>
+      <div id="toolSettingsList" class="tool-settings-list"></div>
+    </section>
+
+    <section class="settings-section">
+      <h3>新增工具</h3>
+      <p class="settings-help">填入工具資訊後，新增的工具會立即出現在首頁。</p>
+      <form id="addToolForm" class="add-tool-form">
+        <label class="form-field">工具名稱<input name="name" maxlength="40" required></label>
+        <label class="form-field">工具用途<input name="description" maxlength="100" required></label>
+        <label class="form-field">分類<input name="category" maxlength="20" required></label>
+        <label class="form-field">圖示（可輸入 emoji）<input name="icon" maxlength="4" value="✦"></label>
+        <label class="form-field">連結網址<input name="url" maxlength="500" required placeholder="例如：Reflection/index.html"></label>
+        <button type="submit" class="add-tool-btn">＋ 新增工具</button>
+      </form>
+      <p id="settingsStatus" class="settings-status" role="status" aria-live="polite"></p>
+    </section>
+  </aside>
+
+  <script>
+    const defaultTools = [
+      {
+        id: 'reflection',
+        name: '回饋與檢討',
+        description: '團隊回饋、檢討週次與歷史紀錄管理。',
+        category: '團隊',
+        icon: '✿',
+        url: 'Reflection/index.html'
+      }
+    ];
+
+    const TOOL_CONFIG_KEY = 'bee-kids-tool-config-v1';
+    const settingsPanel = document.getElementById('settingsPanel');
+    const settingsOpenBtn = document.getElementById('settingsOpenBtn');
+    const settingsCloseBtn = document.getElementById('settingsCloseBtn');
+    const toolSettingsList = document.getElementById('toolSettingsList');
+    const addToolForm = document.getElementById('addToolForm');
+    const settingsStatus = document.getElementById('settingsStatus');
+
+    const grid = document.getElementById('toolGrid');
+    const search = document.getElementById('toolSearch');
+    const emptyState = document.getElementById('emptyState');
+
+    function loadToolConfig() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(TOOL_CONFIG_KEY) || '{}');
+        return {
+          customTools: Array.isArray(parsed.customTools) ? parsed.customTools : [],
+          enabledById: parsed.enabledById && typeof parsed.enabledById === 'object'
+            ? parsed.enabledById
+            : {}
+        };
+      } catch (error) {
+        console.error('無法讀取工具設定：', error);
+        return { customTools: [], enabledById: {} };
+      }
+    }
+
+    let toolConfig = loadToolConfig();
+
+    function getTools() {
+      return [...defaultTools, ...toolConfig.customTools].map((tool) => ({
+        ...tool,
+        enabled: toolConfig.enabledById[tool.id] !== false
+      }));
+    }
+
+    function saveToolConfig() {
+      try {
+        localStorage.setItem(TOOL_CONFIG_KEY, JSON.stringify(toolConfig));
+        return true;
+      } catch (error) {
+        console.error('無法儲存工具設定：', error);
+        settingsStatus.textContent = '設定儲存失敗，請檢查瀏覽器儲存權限。';
+        return false;
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function isSafeUrl(url) {
+      return !/^\s*(javascript|data|vbscript):/i.test(url);
+    }
+
+    function renderTools(query = '') {
+      const keyword = query.trim().toLowerCase();
+      const filtered = getTools().filter((tool) => tool.enabled && (
+        `${tool.name} ${tool.description} ${tool.category}`.toLowerCase().includes(keyword)
+      ));
+
+      grid.innerHTML = filtered.map((tool) => `
+        <a class="tool-card" href="${escapeHtml(tool.url)}">
+          <div class="card-top">
+            <span class="tool-icon" aria-hidden="true">${escapeHtml(tool.icon)}</span>
+            <span class="tag">${escapeHtml(tool.category)}</span>
+          </div>
+          <h2>${escapeHtml(tool.name)}</h2>
+          <p>${escapeHtml(tool.description)}</p>
+        </a>
+      `).join('');
+
+      emptyState.style.display = filtered.length ? 'none' : 'block';
+    }
+
+    function renderToolSettings() {
+      toolSettingsList.innerHTML = getTools().map((tool) => `
+        <label class="tool-setting-row">
+          <span>
+            <span class="tool-setting-name">${escapeHtml(tool.name)}</span>
+            <span class="tool-setting-url">${escapeHtml(tool.url)}</span>
+          </span>
+          <input class="tool-toggle" type="checkbox" data-tool-id="${escapeHtml(tool.id)}" ${tool.enabled ? 'checked' : ''} aria-label="開啟或關閉${escapeHtml(tool.name)}">
+        </label>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderTools(search.value);
+      renderToolSettings();
+    }
+
+    search.addEventListener('input', () => renderTools(search.value));
+    settingsOpenBtn.addEventListener('click', () => {
+      settingsPanel.hidden = false;
+      settingsCloseBtn.focus();
+    });
+    settingsCloseBtn.addEventListener('click', () => {
+      settingsPanel.hidden = true;
+      settingsOpenBtn.focus();
+    });
+    toolSettingsList.addEventListener('change', (event) => {
+      const toggle = event.target.closest('[data-tool-id]');
+      if (!toggle) return;
+      toolConfig.enabledById[toggle.dataset.toolId] = toggle.checked;
+      saveToolConfig();
+      renderAll();
+    });
+    addToolForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(addToolForm);
+      const url = String(formData.get('url') || '').trim();
+      if (!isSafeUrl(url)) {
+        settingsStatus.textContent = '連結網址格式不安全，請使用一般網站或相對路徑。';
+        return;
+      }
+      toolConfig.customTools.push({
+        id: `tool-${Date.now()}`,
+        name: String(formData.get('name') || '').trim(),
+        description: String(formData.get('description') || '').trim(),
+        category: String(formData.get('category') || '').trim(),
+        icon: String(formData.get('icon') || '✦').trim(),
+        url
+      });
+      const saved = saveToolConfig();
+      addToolForm.reset();
+      addToolForm.elements.icon.value = '✦';
+      if (saved) settingsStatus.textContent = '工具已新增。';
+      renderAll();
+    });
+    renderAll();
+  </script>
+</body>
+</html>
