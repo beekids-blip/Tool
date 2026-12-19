@@ -247,7 +247,7 @@ const TEXT_COLOR = "#111";
 const logo = new Image();
 logo.onload = () => draw();
 logo.onerror = () => showError("找不到 logo.png，請確認它和 index.html 放在同一個資料夾");
-logo.src = "logo.png";
+logo.src = "../純LOGO_透明.png";
 
 let oldNames = [], newNames = [];   // 舊朋友(掃描簽到) / 新朋友(新朋友紀錄)
 let state = {winners:[], excluded:[], friends:""};
