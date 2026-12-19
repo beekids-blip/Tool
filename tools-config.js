@@ -7,4 +7,5 @@ vd6s｜YouTube 下載｜線上下載 YouTube MP4 或 MP3。｜下載｜▶️｜
 reurl｜縮網址｜將長網址轉為短網址。｜工具｜🔗｜https://reurl.cc/main/tw
 barcodeocean｜條碼工具｜線上建立及下載條碼。｜工具｜▣｜https://www.barcodeocean.com/zh
 ilovepdf｜PDF 工具｜線上處理 PDF 文件。｜工具｜📄｜https://www.ilovepdf.com/zh-tw
+TC｜教會官網｜｜網站｜TC｜https://www.truth.org.tw/lessons
 `;
