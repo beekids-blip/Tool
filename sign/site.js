@@ -41,57 +41,6 @@ function clearHistoryCache() {
   } catch (e) {}
 }
 
-function getDefaultAcademicYear(refDate = new Date()) {
-  const y = refDate.getFullYear();
-  const m = refDate.getMonth() + 1;
-  const startYear = m >= 9 ? y : y - 1;
-  return startYear - 1911;
-}
-
-function getSelectedAcademicYear() {
-  const saved = Number(localStorage.getItem(SHARED_STORAGE.ACADEMIC_YEAR) || 0);
-  if (Number.isFinite(saved) && saved >= 100 && saved <= 200) {
-    return saved;
-  }
-  return getDefaultAcademicYear();
-}
-
-function setSelectedAcademicYear(rocYear) {
-  const num = Number(rocYear);
-  if (Number.isFinite(num) && num >= 100 && num <= 200) {
-    localStorage.setItem(SHARED_STORAGE.ACADEMIC_YEAR, String(num));
-  }
-}
-
-function getAcademicYearDateRange(rocYear) {
-  const startYear = Number(rocYear) + 1911;
-  return {
-    startStr: `${startYear}/09/01`,
-    endStr: `${startYear + 1}/08/31`
-  };
-}
-
-function isDateInAcademicYear(dateStr, rocYear) {
-  const norm = String(dateStr || "").trim().replace(/-/g, "/");
-  if (!/^\d{4}\/\d{2}\/\d{2}$/.test(norm)) return false;
-  const { startStr, endStr } = getAcademicYearDateRange(rocYear);
-  return norm >= startStr && norm <= endStr;
-}
-
-function buildAcademicYearOptionsHtml(selectedYear) {
-  const currentDefault = getDefaultAcademicYear();
-  const years = [];
-  const minYear = Math.min(113, currentDefault - 2, selectedYear);
-  const maxYear = Math.max(currentDefault, selectedYear);
-  for (let y = maxYear; y >= minYear; y--) {
-    years.push(y);
-  }
-  return years.map(y => {
-    const label = y === currentDefault ? `${y} 學年度（本學年）` : `${y} 學年度`;
-    return `<option value="${y}" ${y === selectedYear ? "selected" : ""}>${label}</option>`;
-  }).join("");
-}
-
 /* =========================================================
  * 0. 學年度狀態管理（全站共用，9 月～隔年 8 月為一學年度）
  * ========================================================= */
@@ -193,7 +142,6 @@ function renderSharedHeader({
         <h1 class="text-base font-bold tracking-tight text-stone-900">${escapeHtml(title)}</h1>
       </div>
     </div>
-  `;
 
     <div class="flex items-center gap-3">
       ${extraRightHtml}
