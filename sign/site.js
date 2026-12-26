@@ -186,14 +186,14 @@ function renderSharedHeader({
         .replace(/py-2/g, "py-1.5")
     : "";
 
-  mount.className = "app-header";
   mount.innerHTML = `
     <div class="flex items-center gap-3">
-      <div class="app-logo">簽</div>
+      <img src="../純LOGO_透明.png" alt="${escapeHtml(title)} Logo" class="app-logo h-8 w-auto object-contain" />
       <div>
         <h1 class="text-base font-bold tracking-tight text-stone-900">${escapeHtml(title)}</h1>
       </div>
     </div>
+  `;
 
     <div class="flex items-center gap-3">
       ${extraRightHtml}
