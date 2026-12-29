@@ -245,9 +245,10 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 22px 40px; display: flex;
   .history-actions .btn { width: 100% }
 }
 
-/* 回饋時間與刪除鈕：時間在上，圓形紅叉在下 */
-.response-meta { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px }
-.response-delete { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--danger); color: var(--white); font-size: 14px; font-weight: 900; line-height: 1 }
+/* 回饋時間與刪除鈕：同行排列，尺寸維持在一行文字內不撐開卡片 */
+.response-meta { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0 }
+.response-meta .response-time { margin-left: 0 }
+.response-delete { width: 18px; height: 18px; padding: 0; flex-shrink: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--danger); color: var(--white); font-size: 10px; font-weight: 900; line-height: 1 }
 .response-delete:hover { background: #963B2D }
 @media (max-width: 600px) {
   .response-meta { grid-column: 1 / -1; grid-row: 1; justify-self: end; margin: 0 }
