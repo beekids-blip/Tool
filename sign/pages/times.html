@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="theme-color" content="#1E4D3B" />
+  <title>Bee Kids｜出席時間表</title>
+  <link rel="icon" type="image/png" href="../../純LOGO_透明.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../bk-theme.js"></script>
+  <link rel="stylesheet" href="../site.css?v=17" />
+</head>
+<body class="app-shell">
+
+  <!-- 頂部狀態與分頁導覽列（由 site.js 自動渲染） -->
+  <header id="appHeader"></header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto p-4 sm:p-5 flex flex-col gap-3 overflow-hidden">
+
+    <!-- 篩選與圖例說明列 -->
+    <div class="toolbar-card">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <select id="gradeFilter" class="filter-select">
+          <option value="all">全部年級</option>
+        </select>
+
+        <select id="recordFilter" class="filter-select">
+          <option value="all">全部名單</option>
+          <option value="active">有簽到紀錄</option>
+          <option value="missingOut">曾漏刷簽退</option>
+        </select>
+
+        <input id="searchInput" type="search" autocomplete="off" placeholder="搜尋編號或姓名..."
+          class="filter-input w-44 sm:w-56" />
+      </div>
+
+      <div class="flex items-center gap-3 text-xs text-stone-600">
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-100 border border-emerald-300 inline-block"></span>完整簽到退</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-100 border border-amber-300 inline-block"></span>補簽／未簽退</span>
+        <span>顯示：<strong id="filteredCount" class="text-emerald-700">0</strong> 人</span>
+      </div>
+    </div>
+
+    <!-- 出席時間總表主表格 -->
+    <div class="table-card">
+      <table id="timesTable" class="w-full border-collapse text-xs text-center whitespace-nowrap">
+        <thead id="timesThead" class="sticky top-0 z-20 bg-stone-100 shadow-xs"></thead>
+        <tbody id="timesTbody" class="divide-y divide-stone-100">
+          <tr><td class="py-16 text-stone-400 text-sm">正在計算各週簽到與簽退時間...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../site.js?v=29"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="times.js?v=14"></script>
+</body>
+</html>
