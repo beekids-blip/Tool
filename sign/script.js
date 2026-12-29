@@ -377,13 +377,24 @@ function bindEvents() {
     renderStatsAndLogs();
   };
 
+  const inferAcademicYearFromDate = dateStr => {
+    const m = String(dateStr || "").match(/^(\d{4})[\/\-](\d{1,2})/);
+    if (!m) return getSelectedAcademicYear();
+    const y = Number(m[1]);
+    const month = Number(m[2]);
+    return (month >= 9 ? y : y - 1) - 1911;
+  };
+
   const switchAttendDateFast = async effectiveDate => {
     if (!effectiveDate) return;
-    // 1. 優先讀取 15 分鐘內有效的本機歷史快取（0 延遲）
+    const targetYear = inferAcademicYearFromDate(effectiveDate);
+    const cacheKey = getHistoryCacheKey(targetYear);
+
+    // 1. 優先讀取該學年度 15 分鐘內有效的本機快取（0 延遲）
     try {
       const cached = JSON.parse(
-        sessionStorage.getItem(SHARED_STORAGE.HISTORY_CACHE) ||
-        localStorage.getItem(SHARED_STORAGE.HISTORY_CACHE) ||
+        sessionStorage.getItem(cacheKey) ||
+        localStorage.getItem(cacheKey) ||
         "null"
       );
       if (cached && cached.timestamp && (Date.now() - cached.timestamp < 900000) && cached.data) {
@@ -395,10 +406,10 @@ function bindEvents() {
       }
     } catch (e) {}
 
-    // 2. 沒有快取時才抓一次 history 建立快取，之後切換都秒開
+    // 2. 該學年度沒有快取時才抓一次（後端只回傳該學年度）
     setStatusBadge("同步中...", "idle");
     try {
-      const data = await fetchHistoryData(false);
+      const data = await fetchHistoryData(false, targetYear);
       if (data.students && Object.keys(data.students).length > 0) {
         studentsMap = data.students;
       }
