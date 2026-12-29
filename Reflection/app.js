@@ -1,4 +1,4 @@
-    (() => {
+(() => {
       'use strict';
 
       const API_URL = 'https://script.google.com/macros/s/AKfycbzhymqJc5rgA5Wu6QfePJUoX4UV3cBkSBRc5w8wRwcT49hbrXluQkHmDhlyLvhwCdrIFg/exec';
@@ -678,7 +678,7 @@
           });
       }
 
-      function buildResponseCardsHTML(items) {
+      function buildResponseCardsHTML(items, canDelete = false) {
         return items
           .map((f) => {
             const isReview = f.kind === '檢討';
@@ -692,6 +692,7 @@
                   <time class="response-time" datetime="${escapeHTML(f.createdAt)}">${escapeHTML(formatTimeShort(f.createdAt))}</time>
                 </div>
                 <p class="response-body">${escapeHTML(f.content)}</p>
+                ${canDelete ? `<button type="button" class="btn btn-sm btn-danger-soft" data-delete-feedback="${escapeHTML(f.id)}">刪除回饋</button>` : ''}
               </article>
             `;
           })
@@ -878,7 +879,7 @@
           $('hostResponseList').innerHTML = '';
         } else {
           $('hostEmptyState').style.display = 'none';
-          $('hostResponseList').innerHTML = buildResponseCardsHTML(filteredHost);
+          $('hostResponseList').innerHTML = buildResponseCardsHTML(filteredHost, true);
         }
       }
 
@@ -1059,7 +1060,7 @@
           if (!week) return;
           openConfirm(
             '刪除檢討週次',
-            `確定要刪除「${week.name}」及該週的 ${(week.feedbacks || []).length} 則回饋嗎？此動作會同步刪除雲端紀錄且無法復原。`,
+            `確定要刪除「${week.name}」及該週的 ${(week.feedbacks || []).length} 則回饋嗎？週次會從試算表移除；回饋只標註刪除，內容保留。`,
             async () => {
               await deleteWeekById(week.id);
             }
@@ -1243,6 +1244,24 @@
           renderHostSection();
         });
 
+        // 刪除回饋：試算表只標註刪除，內容保留
+        $('hostResponseList').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-delete-feedback]');
+          if (!btn) return;
+          const week = getCurrentWeek();
+          const item = week?.feedbacks.find((f) => f.id === btn.dataset.deleteFeedback);
+          if (!item) return;
+          openConfirm(
+            '刪除回饋',
+            `確定要刪除「${item.author}」的這則回饋嗎？網頁不再顯示，試算表仍保留內容。`,
+            async () => {
+              await postCloudAction({ action: 'deleteFeedback', feedbackId: item.id });
+              await reloadFromCloud();
+              showToast('回饋已標註刪除');
+            }
+          );
+        });
+
         $('hostSearchInput').addEventListener('input', (e) => {
           hostQuery = e.target.value;
           renderHostSection();
@@ -1269,7 +1288,7 @@
             if (!target) return;
             openConfirm(
               '刪除檢討週次',
-              `確定要刪除「${target.name}」及該週的 ${(target.feedbacks || []).length} 則回饋嗎？此動作會同步刪除雲端紀錄且無法復原。`,
+              `確定要刪除「${target.name}」及該週的 ${(target.feedbacks || []).length} 則回饋嗎？週次會從試算表移除；回饋只標註刪除，內容保留。`,
               async () => {
                 await deleteWeekById(target.id);
               }
