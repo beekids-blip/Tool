@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E4D3B">
+  <title>Bee Kids｜宣傳品發放追蹤</title>
+  <link rel="icon" type="image/png" href="../純LOGO_透明.png">
+  <style>
+:root {
+  --garden:#1E4D3B; --deep:#133327; --leaf:#2E6B52; --honey:#F5B700;
+  --honey-soft:#FFF4CC; --ink:#1F2F28; --muted:#5A6B62;
+  --paper:#F9FCF6; --mist:#ECF4E7; --line:#D6E3D0; --white:#FFFFFF;
+  --bad:#B84A39; --shadow:0 14px 38px rgba(19,51,39,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  background:radial-gradient(circle at 85% 8%,rgba(245,183,0,.15),transparent 30%),radial-gradient(circle at 10% 28%,rgba(46,107,82,.10),transparent 34%),var(--paper);
+  font-family:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:14px; line-height:1.55;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(30,77,59,.96);border-bottom:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px)}
+.topbar-inner{max-width:1120px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--honey);font-weight:900;font-size:18px;line-height:1.1}
+.brand img{width:36px;height:36px;object-fit:contain}
+.brand small{display:block;margin-top:3px;color:#D7E6DC;font-size:9px;font-weight:600;letter-spacing:1.2px}
+.topbar-link{padding:7px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.10);color:#E7F2EA;text-decoration:none;font-size:12px;font-weight:700}
+.topbar-link:hover{background:rgba(255,255,255,.18)}
+.shell{max-width:1120px;margin:auto;padding:26px 24px 44px}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.kicker{margin-bottom:5px;color:var(--leaf);font-size:10px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
+h1{margin:0;color:var(--garden);font-size:clamp(24px,3.2vw,30px);line-height:1.2}
+.hero p{max-width:650px;margin:8px 0 0;color:var(--muted);font-size:13px}
+.load-btn{padding:8px 14px;border:0;border-radius:10px;background:var(--honey);color:var(--deep);font-size:13px;font-weight:900;box-shadow:0 4px 12px rgba(245,183,0,.25)}
+.load-btn:hover:not(:disabled){background:#FFCA28}
+.load-btn:disabled{opacity:.55;cursor:not-allowed}
+.event-picker{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--garden);font-size:13px;font-weight:800}
+.event-picker label{margin:0}
+.event-picker select{min-width:220px}
+.panel{padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.96);box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.panel-head h2{margin:0;color:var(--garden);font-size:17px}
+.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+#fill>label{margin-bottom:12px}
+#fill>.scroll{margin-top:8px}
+nav{display:flex;gap:5px;margin-bottom:14px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--mist)}
+nav button{flex:1;padding:7px 14px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:13px;font-weight:800}
+nav button:hover{color:var(--garden)}
+nav button[aria-selected=true]{background:var(--garden);color:var(--white);box-shadow:0 4px 12px rgba(30,77,59,.18)}
+[hidden]{display:none!important}
+label{display:inline-block;margin:3px 8px 3px 0;color:var(--garden);font-size:13px;font-weight:700}
+input,select{max-width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);font-size:13px}
+input:focus,select:focus{outline:none;border-color:var(--leaf);box-shadow:0 0 0 3px rgba(46,107,82,.14)}
+.action-btn{padding:8px 13px;border:0;border-radius:9px;background:var(--garden);color:var(--white);font-size:13px;font-weight:800}
+.action-btn:hover:not(:disabled){background:var(--deep)}
+.action-btn.honey{background:var(--honey);color:var(--deep)}
+.action-btn.honey:hover:not(:disabled){background:#FFCA28}
+.action-btn:disabled{opacity:.55;cursor:not-allowed}
+.helper{margin:8px 0 0;color:var(--muted);font-size:12px}
+dialog{width:min(680px,calc(100% - 32px));padding:0;border:0;border-radius:18px;background:var(--white);box-shadow:0 24px 70px rgba(19,51,39,.28)}
+dialog::backdrop{background:rgba(19,51,39,.48)}
+.dialog-head{padding:18px 20px;border-bottom:1px solid var(--line)}
+.dialog-head h2{margin:0;color:var(--garden);font-size:18px}
+.dialog-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.dialog-body{padding:18px 20px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.view-table td{color:var(--ink)}
+.view-table td:first-child{font-weight:800}
+#set .panel-head{margin-bottom:10px}
+#set .panel-head h2{font-size:15px}
+#set .panel-head p{margin-top:2px}
+#set .view-group{margin-top:18px}
+#set .view-group:first-of-type{margin-top:0}
+#set .view-group h3{margin:0 0 8px;color:var(--garden);font-size:14px}
+#set .empty{margin:0;padding:14px 16px;color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;line-height:1.25}
+td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;font-size:12px}
+th{background:var(--mist);color:var(--garden);font-size:11px;font-weight:900}
+th{padding:9px 8px;line-height:1.5}
+tr:last-child td{border-bottom:0}
+td input,td select{padding:5px 7px;font-size:12px;line-height:1.25}
+td input[type=number]{width:6em}
+.del{width:32px;height:32px;padding:0;border:0;border-radius:9px;background:#FDECE9;color:var(--bad);font-weight:900}
+.del:hover{background:#FAD8D2}
+#msg{min-height:20px;margin:8px 0 0;color:var(--bad);font-size:13px;font-weight:800}
+#sum table{margin-bottom:0}
+#sum>p{margin:0;padding:14px 16px;color:var(--muted)}
+#charts{display:grid;gap:16px;margin-top:14px}
+#charts h2{margin:14px 0 6px;color:var(--garden);font-size:15px}
+#charts h2:first-child{margin-top:0}
+#charts .scroll{padding:10px;background:var(--white)}
+#charts svg{display:block;fill:var(--ink);font-size:12px}
+#charts rect{fill:var(--honey)}
+@media(max-width:760px){
+  .topbar-inner{align-items:flex-start;flex-wrap:wrap}
+  .shell{padding:22px 16px 38px}
+  .hero{align-items:flex-start;flex-direction:column}
+  .panel{padding:16px}
+  .event-picker{align-items:flex-start;flex-direction:column}
+  .event-picker select{width:100%}
+  nav button{padding:7px 8px}
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="../純LOGO_透明.png" alt="Bee Kids Logo">
+        <span>Bee Kids<small>TOOL PLATFORM</small></span>
+      </div>
+      <a class="topbar-link" href="../index.html">返回工具平台</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="kicker">Bee Kids Tools</div>
+        <h1>宣傳品發放追蹤</h1>
+        <div class="event-picker">
+          <label for="ev">活動</label>
+          <select id="ev" aria-label="選擇活動"></select>
+        </div>
+      </div>
+      <button class="load-btn" id="load">載入資料</button>
+    </section>
+
+    <p id="msg" role="status" aria-live="polite"></p>
+    <div class="panel">
+      <nav role="tablist" aria-label="宣傳品追蹤功能">
+        <button role="tab" data-tab="fill">填寫紀錄</button>
+        <button role="tab" data-tab="set">活動設定</button>
+        <button role="tab" data-tab="stat">統計報表</button>
+      </nav>
+
+      <section id="fill">
+        <label>填寫人 <input id="who"></label>
+        <div class="scroll"><table><thead><tr><th>發放點</th><th>日期</th><th>剩餘數量</th><th>發出</th><th></th></tr></thead><tbody id="recs"></tbody></table></div>
+        <p><button class="action-btn" id="addRec">＋ 新增一筆</button> <button class="action-btn honey" id="saveRec">儲存紀錄</button></p>
+        <p class="helper">請填目前剩餘數量；補貨、調入、調出或收回請到「活動設定」操作。</p>
+      </section>
+
+      <section id="set" hidden>
+        <div class="panel-head">
+          <div><h2>活動設定</h2><p>新增活動時設定一次；此處僅供查看。</p></div>
+          <button class="action-btn honey" id="newEv">＋ 新增活動</button>
+        </div>
+        <div class="view-group">
+          <h3>各點初始設定</h3>
+          <div class="scroll"><table class="view-table"><thead><tr><th>發放點</th><th>初始數量</th><th>調整後數量</th></tr></thead><tbody id="setPts"></tbody></table></div>
+        </div>
+        <div class="view-group">
+          <h3>發放調整紀錄</h3>
+          <p><button class="action-btn honey" id="addAdjustment">＋ 新增增減數量</button></p>
+          <div class="scroll" id="adjustments"></div>
+        </div>
+      </section>
+
+      <section id="stat" hidden>
+        <div class="panel-head">
+          <div><h2>發放統計</h2><p>依目前活動的發放點與紀錄自動計算。</p></div>
+        </div>
+        <div class="scroll" id="sum"></div>
+        <h2>每次發出數量變化</h2>
+        <div id="charts"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="newEvDialog" aria-labelledby="newEvTitle">
+    <div class="dialog-head">
+      <h2 id="newEvTitle">新增活動</h2>
+      <p>設定活動名稱、日期，以及各發放點的首次初始數量。</p>
+    </div>
+    <div class="dialog-body">
+      <label>活動名稱 <input id="newName"></label>
+      <label>活動日期 <input id="newDate" type="date"></label>
+      <div class="scroll"><table><thead><tr><th>發放點</th><th>初始數量</th><th></th></tr></thead><tbody id="pts"></tbody></table></div>
+      <p><button class="action-btn" id="addPt">＋ 新增發放點</button></p>
+      <div class="dialog-actions">
+        <button class="action-btn" id="cancelEv" type="button">取消</button>
+        <button class="action-btn honey" id="saveEv" type="button">建立活動</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="adjustDialog" aria-labelledby="adjustTitle">
+    <div class="dialog-head">
+      <h2 id="adjustTitle">新增增減數量</h2>
+      <p>填寫補貨、調入、調出或收回的更動數量。</p>
+    </div>
+    <div class="dialog-body">
+      <label>填寫人 <input id="adjustWho"></label>
+      <div class="scroll"><table><thead><tr><th>發放點</th><th>日期</th><th>增加</th><th>減少</th></tr></thead><tbody id="adjustRecs"></tbody></table></div>
+      <p><button class="action-btn" id="addAdjustmentPoint" type="button">＋ 新增發放點</button></p>
+      <p class="helper">增加代表補貨或調入，減少代表調出或收回；每列只需填其中一欄。</p>
+      <div class="dialog-actions">
+        <button class="action-btn" id="cancelAdjustment" type="button">取消</button>
+        <button class="action-btn honey" id="saveAdjustment" type="button">儲存更動</button>
+      </div>
+    </div>
+  </dialog>
+
+<script>
+// ↓ 部署後，把網頁應用程式網址貼在引號裡
+const API_URL = "https://script.google.com/macros/s/AKfycbz5e4ijaHa3yXUpo5NOs_jM0T1NOjjJ4TKMXoGhCZ3NJ_p9TpB-kL1Jz3j-4ivC4PQW/exec";
+const DEFAULT_POINTS = ['R樓宣傳桌', '四樓DM架'];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today = () => new Date().toLocaleDateString('sv');
+let db = null;
+const points = () => db ? db.points.filter(p => p[0] === $('#ev').value) : [];
+
+function show(id) {
+  document.querySelectorAll('#fill,#set,#stat').forEach(s => s.hidden = s.id !== id);
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+}
+
+function addRow(body, html) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = html + '<td><button class="del" aria-label="刪除這一列">✕</button></td>';
+  $(body).append(tr);
+  return tr;
+}
+const addPt = (point = '', qty = '') => addRow('#pts',
+  `<td><input class="p" value="${esc(point)}" aria-label="發放點"></td><td><input class="q" type="number" min="0" value="${esc(qty)}" aria-label="數量"></td>`);
+const addViewPt = (point, qty, adjusted) => addRow('#setPts',
+  `<td>${esc(point)}</td><td>${esc(qty)}</td><td>${esc(adjusted)}</td>`).querySelector('.del').closest('td').remove();
+const addAdjustmentRow = (point = '', editable = false) => addRow('#adjustRecs',
+  `<td>${editable ? `<input class="p" value="${esc(point)}" aria-label="發放點">` : esc(point)}</td><td><input class="d" type="date" value="${today()}" aria-label="日期"></td><td><input class="inc" type="number" min="0" aria-label="增加"></td><td><input class="dec" type="number" min="0" aria-label="減少"></td>`).querySelector('.del').closest('td').remove();
+function addRec(point) {
+  const opts = points().map(p => `<option${p[1] === point ? ' selected' : ''}>${esc(p[1])}</option>`).join('');
+  addRow('#recs', `<td><select class="p" aria-label="發放點">${opts}</select></td><td><input class="d" type="date" value="${today()}" aria-label="日期"></td><td><input class="l" type="number" min="0" aria-label="剩餘數量"></td><td class="o"></td>`);
+}
+const readRecs = () => [...$('#recs').rows].map(tr => ({tr, point: tr.querySelector('.p').value, date: tr.querySelector('.d').value, left: tr.querySelector('.l').value, add: '0'}));
+
+// 依日期累算：發出 = 上次剩餘 + 增減 − 本次剩餘
+function walk(point, qty, pending = []) {
+  const ev = $('#ev').value;
+  const list = db.records.filter(r => r[1] === ev && r[2] === point)
+    .map(r => ({date: r[3], left: r[4], add: r[5]}))
+    .concat(pending.filter(x => x.point === point && x.left !== ''))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  let left = +qty, total = +qty;
+  const log = list.map(x => {
+    const adjustment = x.left === '';
+    const out = adjustment ? 0 : left + Number(x.add) - x.left;
+    if (!adjustment) left = +x.left;
+    total += Number(x.add);
+    return {date: x.date, out, src: x};
+  });
+  return {point, total, left, out: total - left, log};
+}
+
+function preview() {
+  const rows = readRecs();
+  rows.forEach(x => x.tr.querySelector('.o').textContent = '');
+  points().forEach(p => walk(p[1], p[2], rows).log.forEach(l => {
+    if (l.src.tr) l.src.tr.querySelector('.o').textContent = l.out < 0 ? l.out + ' ⚠' : l.out;
+  }));
+}
+
+function chart(s) {
+  const byDate = {};
+  s.log.forEach(l => byDate[l.date] = (byDate[l.date] || 0) + l.out);
+  const data = Object.entries(byDate), max = Math.max(1, ...data.map(d => d[1]));
+  if (!data.length) return `<h2>${esc(s.point)}</h2><p>還沒有紀錄。</p>`;
+  const bars = data.map(([date, n], i) => {
+    const h = Math.max(0, n) / max * 100, x = i * 56 + 8;
+    return `<rect x="${x}" y="${120 - h}" width="40" height="${h}"/><text x="${x + 20}" y="${114 - h}" text-anchor="middle">${n}${n < 0 ? ' ⚠' : ''}</text><text x="${x + 20}" y="138" text-anchor="middle">${esc(date.slice(5))}</text>`;
+  }).join('');
+  return `<h2>${esc(s.point)}</h2><div class="scroll"><svg width="${data.length * 56 + 8}" height="144" role="img" aria-label="${esc(s.point)}每次發出數量">${bars}</svg></div>`;
+}
+
+function renderStats() {
+  const list = points().map(p => walk(p[1], p[2]));
+  const row = (n, t, l, o) => `<tr><td>${esc(n)}</td><td>${t}</td><td>${l}</td><td>${o}</td></tr>`;
+  const sum = k => list.reduce((a, s) => a + s[k], 0);
+  $('#sum').innerHTML = list.length
+    ? '<table><tr><th>發放點</th><th>總數量</th><th>剩餘數量</th><th>發放數量</th></tr>' + list.map(s => row(s.point, s.total, s.left, s.out)).join('') + row('合計', sum('total'), sum('left'), sum('out')) + '</table>'
+    : '<p>還沒有資料。</p>';
+  $('#charts').innerHTML = list.map(chart).join('');
+}
+
+function fillEvent() {
+  const e = db && db.events.find(e => e[0] === $('#ev').value);
+  $('#setPts').innerHTML = $('#recs').innerHTML = '';
+  if (e) {
+    points().forEach(p => { addViewPt(p[1], p[2], walk(p[1], p[2]).total); addRec(p[1]); });
+    renderAdjustments();
+  } else {
+    $('#adjustments').innerHTML = '<p class="empty">請先新增活動。</p>';
+  }
+  renderStats();
+}
+
+function renderAdjustments() {
+  const rows = points().flatMap(p => walk(p[1], p[2]).log.filter(l => Number(l.src.add) !== 0).map(l =>
+    `<tr><td>${esc(p[1])}</td><td>${esc(l.date)}</td><td>${esc(l.src.add || '0')}</td></tr>`));
+  $('#adjustments').innerHTML = rows.length
+    ? '<table><thead><tr><th>發放點</th><th>日期</th><th>增減數量</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>'
+    : '<p class="empty">還沒有發放調整紀錄。</p>';
+}
+
+async function api(action, data, btn, keep = $('#ev').value) {
+  btn.disabled = true;
+  $('#msg').textContent = '處理中…';
+  try {
+    if (!API_URL) throw new Error('尚未設定 API_URL（index.html 的 script 最上方）');
+    const res = await fetch(API_URL, {method: 'POST', body: JSON.stringify({action, data})});
+    if (!res.ok) throw new Error('連線失敗 HTTP ' + res.status);
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error);
+    db = j;
+    $('#ev').innerHTML = db.events.map(e => `<option>${esc(e[0])}</option>`).join('');
+    if (db.events.some(e => e[0] === keep)) $('#ev').value = keep;
+    fillEvent();
+    $('#msg').textContent = action === 'load' ? '' : '已儲存';
+  } catch (err) {
+    $('#msg').textContent = '錯誤：' + err.message;
+  }
+  btn.disabled = false;
+  return !$('#msg').textContent.startsWith('錯誤：');
+}
+const warn = t => $('#msg').textContent = t;
+
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => show(b.dataset.tab));
+$('#load').onclick = e => api('load', {}, e.target);
+$('#ev').onchange = fillEvent;
+$('#newEv').onclick = () => {
+  $('#newName').value = '';
+  $('#newDate').value = today();
+  $('#pts').innerHTML = '';
+  DEFAULT_POINTS.forEach(p => addPt(p));
+  $('#newEvDialog').showModal();
+};
+$('#cancelEv').onclick = () => $('#newEvDialog').close();
+$('#addPt').onclick = () => addPt();
+$('#addAdjustment').onclick = () => {
+  if (!points().length) return warn('請先載入資料，並建立活動與發放點');
+  $('#adjustWho').value = $('#who').value;
+  $('#adjustRecs').innerHTML = '';
+  points().forEach(p => addAdjustmentRow(p[1]));
+  $('#adjustDialog').showModal();
+};
+$('#cancelAdjustment').onclick = () => $('#adjustDialog').close();
+$('#addAdjustmentPoint').onclick = () => addAdjustmentRow('', true);
+$('#addRec').onclick = () => points().length ? addRec() : warn('請先載入資料，並到「設定」建立活動與發放點');
+document.addEventListener('click', e => { if (e.target.classList.contains('del')) { e.target.closest('tr').remove(); if (db) preview(); } });
+$('#fill').oninput = () => db && preview();
+
+$('#saveEv').onclick = async e => {
+  const event = $('#newName').value.trim(), date = $('#newDate').value;
+  const list = [...$('#pts').rows].map(tr => ({point: tr.querySelector('.p').value.trim(), qty: tr.querySelector('.q').value}));
+  if (!db) return warn('請先按「載入資料」');
+  if (!event || !date) return warn('請填活動名稱和日期');
+  if (!list.length || list.some(p => !p.point || p.qty === '')) return warn('每個發放點都要填名稱和數量');
+  if (new Set(list.map(p => p.point)).size < list.length) return warn('發放點名稱重複');
+  if (db.events.some(x => x[0] === event)) return warn('已有同名活動，請從上方選單選擇');
+  if (await api('saveEvent', {event, date, points: list}, e.target, event)) $('#newEvDialog').close();
+};
+$('#saveRec').onclick = e => {
+  const who = $('#who').value.trim(), rows = readRecs();
+  if (!who) return warn('請填寫人姓名');
+  const items = rows.filter(x => x.left !== '').map(({point, date, left}) => ({point, date, left, add: '0'}));
+  if (!items.length) return warn('請至少填一筆剩餘數量');
+  if (items.some(x => !x.date)) return warn('請填日期');
+  api('saveRecords', {event: $('#ev').value, who, items}, e.target);
+};
+$('#saveAdjustment').onclick = async e => {
+  const who = $('#adjustWho').value.trim();
+  const rows = [...$('#adjustRecs').rows].map(tr => ({
+    point: tr.querySelector('.p') ? tr.querySelector('.p').value.trim() : tr.cells[0].textContent.trim(),
+    date: tr.querySelector('.d').value,
+    inc: tr.querySelector('.inc').value,
+    dec: tr.querySelector('.dec').value
+  }));
+  if (!who) return warn('請填寫人姓名');
+  if (rows.some(x => !x.point)) return warn('請填新增發放點名稱');
+  if (new Set(rows.map(x => x.point)).size < rows.length) return warn('發放點名稱重複');
+  const changed = rows.filter(x => x.inc !== '' || x.dec !== '');
+  if (!changed.length) return warn('請至少填一筆增加或減少數量');
+  if (changed.some(x => !x.date)) return warn('填了增加或減少，也要填日期');
+  if (changed.some(x => x.inc !== '' && x.dec !== '')) return warn('每列只能填增加或減少其中一欄');
+  const items = changed.map(({point, date, inc, dec}) =>
+    ({point, date, left: '', add: inc !== '' ? inc : '-' + dec}));
+  if (items.some(x => Number(x.add) === 0)) return warn('增加或減少數量不能為 0');
+  if (await api('saveRecords', {event: $('#ev').value, who, items}, e.target)) {
+    items.forEach(x => {
+      if (!db.points.some(p => p[0] === $('#ev').value && p[1] === x.point)) db.points.push([$('#ev').value, x.point, '0']);
+    });
+    fillEvent();
+    $('#adjustDialog').close();
+  }
+};
+
+show('fill');
+fillEvent();
+</script>
+</body>
+</html>
