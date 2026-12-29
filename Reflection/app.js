@@ -1,11 +1,7 @@
     (() => {
       'use strict';
 
-      const SUPABASE_URL = 'https://xufitptbzaurbuiychrk.supabase.co';
-      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_S8ojWWt2SnF0G51d8tgDIQ_B2urp_nf';
-      const SUPABASE_STATE_TABLE = 'app_state';
-      const SUPABASE_STATE_ID = 'beekids-main';
-      const CACHE_KEY = 'beekids-team-review-cloud-cache-v2';
+      const API_URL = 'https://script.google.com/macros/s/AKfycbzhymqJc5rgA5Wu6QfePJUoX4UV3cBkSBRc5w8wRwcT49hbrXluQkHmDhlyLvhwCdrIFg/exec';
       const MODE_KEY = 'beekids-active-mode';
       const CHANNEL_NAME = 'beekids-reflection-sync-v2';
       const ROSTER_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1WvCLjVa3CiS7BvIvRuQgxz-j9K5YnzwU0_mOMvon4hM/gviz/tq?tqx=out:csv&gid=1051434966';
@@ -140,27 +136,8 @@
         return { members, weeks, currentWeekId };
       }
 
-      function saveLocalCache() {
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify(db));
-        } catch (err) {
-          console.error('寫入本機快取失敗：', err);
-          showToast('儲存空間受限，請留意匯出 JSON 備份');
-        }
-      }
-
-      function loadLocalCache() {
-        try {
-          const rawStr = localStorage.getItem(CACHE_KEY);
-          if (!rawStr) return { members: [], weeks: [], currentWeekId: null };
-          return normalizeDB(JSON.parse(rawStr));
-        } catch (err) {
-          console.error('讀取本機快取失敗：', err);
-          return { members: [], weeks: [], currentWeekId: null };
-        }
-      }
-
-      let db = loadLocalCache();
+      let db = { members: [], weeks: [], currentWeekId: null };
+      let cloudLoaded = false;
 
       function updateSyncBadge(text) {
         const el = $('syncStatusText');
@@ -168,7 +145,6 @@
       }
 
       function notifyLocalTabs(reason = 'update') {
-        saveLocalCache();
         const payload = { reason, updatedAt: Date.now(), source: uid() };
         if (channel) {
           try {
@@ -180,88 +156,65 @@
         emitter.dispatchEvent(new CustomEvent('db:sync', { detail: payload }));
       }
 
-      async function postCloudAction(payload) {
-        saveLocalCache();
+      async function callApi(payload) {
+        // 用 text/plain 送出，Apps Script 才不會被瀏覽器的 CORS 預檢擋下
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`試算表連線失敗（HTTP ${res.status}）`);
+        const text = await res.text();
+        let result;
         try {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_STATE_TABLE}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-              'apikey': SUPABASE_PUBLISHABLE_KEY,
-              'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-              'Prefer': 'resolution=merge-duplicates,return=minimal'
-            },
-            body: JSON.stringify({
-              id: SUPABASE_STATE_ID,
-              data: db,
-              updated_at: new Date().toISOString()
-            })
-          });
-          if (!res.ok) {
-            const errorText = await res.text();
-            throw new Error(errorText || `Supabase 寫入失敗（HTTP ${res.status}）`);
-          }
-          notifyLocalTabs(payload.action || 'cloudSync');
-          updateSyncBadge('已同步至 Supabase');
-          return { ok: true };
-        } catch (err) {
-          console.error('雲端寫入失敗：', err);
-          notifyLocalTabs('localFallback');
-          updateSyncBadge('雲端連線失敗，已暫存本機');
-          showToast(`雲端儲存失敗：${err.message}`);
-          return { ok: false, error: err.message };
+          result = JSON.parse(text);
+        } catch (e) {
+          throw new Error('Apps Script 回傳的不是 JSON，請檢查部署網址與存取權限');
         }
+        if (!result.ok) throw new Error(result.error);
+        return result.data;
+      }
+
+      // 失敗時跳出錯誤並中止後續步驟（不會顯示「成功」訊息）
+      async function postCloudAction(payload) {
+        try {
+          if (!cloudLoaded) throw new Error('尚未成功讀取試算表，無法儲存');
+          updateSyncBadge('儲存中…');
+          await callApi(payload);
+        } catch (err) {
+          console.error(`寫入失敗（${payload.action}）：`, err);
+          alert(`儲存失敗（${payload.action}）\n${err.message}`);
+          await reloadFromCloud();
+          throw err;
+        }
+        notifyLocalTabs(payload.action);
+        updateSyncBadge('已儲存至試算表');
+        return { ok: true };
       }
 
       async function reloadFromCloud(showNotice = false) {
-        if (showNotice) showToast('正在從雲端重新載入資料…');
-        updateSyncBadge('正在載入雲端歷史資料…');
+        if (showNotice) showToast('正在從試算表重新載入資料…');
+        updateSyncBadge('正在讀取試算表…');
         try {
-          const url = new URL(`${SUPABASE_URL}/rest/v1/${SUPABASE_STATE_TABLE}`);
-          url.searchParams.set('select', 'data');
-          url.searchParams.set('id', `eq.${SUPABASE_STATE_ID}`);
-          url.searchParams.set('limit', '1');
-          const res = await fetch(url.toString(), {
-            cache: 'no-store',
-            headers: {
-              'Accept': 'application/json',
-              'apikey': SUPABASE_PUBLISHABLE_KEY,
-              'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-            }
-          });
-          if (!res.ok) {
-            const errorText = await res.text();
-            throw new Error(errorText || `Supabase 讀取失敗（HTTP ${res.status}）`);
-          }
-          const rows = await res.json();
-          if (!Array.isArray(rows)) {
-            throw new Error('Supabase 回傳資料格式錯誤');
-          }
-          if (rows.length === 0) {
-            saveLocalCache();
-            const initialized = await postCloudAction({ action: 'initialize' });
-            if (initialized.ok) {
-              updateSyncBadge('已建立 Supabase 初始資料');
-            }
-            return;
-          }
-          if (!rows[0].data) {
-            throw new Error('Supabase 初始資料格式錯誤');
+          const data = await callApi({ action: 'load' });
+          if (!data || !Array.isArray(data.members) || !Array.isArray(data.weeks)) {
+            throw new Error('試算表回傳資料格式錯誤');
           }
           const prevWeekId = db.currentWeekId;
-          db = normalizeDB(rows[0].data);
+          db = normalizeDB(data);
           if (prevWeekId && db.weeks.some((w) => w.id === prevWeekId)) {
             db.currentWeekId = prevWeekId;
           }
-          saveLocalCache();
+          cloudLoaded = true;
           renderAll();
-          updateSyncBadge('已載入 Supabase 最新資料');
+          updateSyncBadge('已載入試算表最新資料');
         } catch (err) {
-          console.error('從雲端載入失敗：', err);
+          console.error('讀取試算表失敗：', err);
+          cloudLoaded = false;
+          db = { members: [], weeks: [], currentWeekId: null };
           renderAll();
-          updateSyncBadge('雲端載入失敗，顯示本機快取');
-          showToast('無法連線雲端資料庫，先顯示本機快取');
+          updateSyncBadge(`讀取失敗：${err.message}`);
+          alert(`無法讀取試算表\n${err.message}`);
         }
       }
 
@@ -945,7 +898,7 @@
                       <strong class="text-sm text-[#1E4D3B]">${escapeHTML(w.name)}</strong>
                       <span class="badge ${wVis ? 'badge-visible' : 'badge-hidden'}">${wVis ? '公開中' : '隱藏中'}</span>
                     </div>
-                    <span class="history-meta text-xs text-[#5A6B62]">
+                    <span class="history-meta text-xs text-[#5B6B62]">
                       ${escapeHTML(formatPrettyDate(w.date))} · ${(w.feedbacks || []).length} 則回饋
                     </span>
                   </div>
@@ -1233,14 +1186,14 @@
 
           week.feedbacks = week.feedbacks || [];
           week.feedbacks.push(newFeedback);
-          $('feedbackText').value = '';
-          $('charCount').textContent = '0 / 2000';
-          $('formNotice').textContent = `已為「${member.name}」送出${kind}回饋，並同步至 Supabase。`;
-          $('formNotice').classList.add('show');
           renderAll();
           $('authorSelect').value = member.id;
 
           await postCloudAction({ action: 'addFeedback', feedback: newFeedback });
+          $('feedbackText').value = '';
+          $('charCount').textContent = '0 / 2000';
+          $('formNotice').textContent = `已為「${member.name}」送出${kind}回饋，並同步至 試算表。`;
+          $('formNotice').classList.add('show');
           showToast('回饋已成功送出並儲存至雲端');
         });
 
@@ -1355,20 +1308,10 @@
         // 跨分頁即時同步監聽
         if (channel) {
           channel.addEventListener('message', (event) => {
-            if (!event?.data) return;
-            db = loadLocalCache();
-            renderAll();
-            updateSyncBadge('已收到其他分頁更新');
+            if (!event?.data || event.data.reason === 'selectWeek') return;
+            reloadFromCloud();
           });
         }
-
-        window.addEventListener('storage', (event) => {
-          if (event.key === CACHE_KEY) {
-            db = loadLocalCache();
-            renderAll();
-            updateSyncBadge('本機快取已更新');
-          }
-        });
 
         emitter.addEventListener('db:sync', () => {
           renderWeekHeader();
