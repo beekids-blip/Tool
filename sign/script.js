@@ -1253,8 +1253,8 @@ function bindGuestCardModal() {
     const pastor = document.getElementById("guestCardPastor")?.value.trim() || "";
     const note = document.getElementById("guestCardNote")?.value.trim() || "";
 
-    if (!name || !grade) {
-      showModalErr("請填寫姓名並選擇年級");
+    if (!name || !identity || !grade || !birthday) {
+      showModalErr("請完整填寫必填欄位：姓名、身分、年級、生日");
       return;
     }
 
