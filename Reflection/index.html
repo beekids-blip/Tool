@@ -15,7 +15,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../bk-theme.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <link rel="stylesheet" href="styles.css?v=20261229-1019">
+    <link rel="stylesheet" href="styles.css?v=20261229-3">
 </head>
 
 <body>
@@ -30,14 +30,17 @@
         </span>
       </button>
 
-      <nav class="mode-switch" aria-label="頁面模式切換">
-        <button type="button" class="mode-btn active" id="tabMember" data-mode="member">
-          <span>團員</span>
-        </button>
-        <button type="button" class="mode-btn" id="tabHost" data-mode="host">
-          <span>設定</span>
-        </button>
-      </nav>
+      <div class="topbar-actions">
+        <nav class="mode-switch" aria-label="頁面模式切換">
+          <button type="button" class="mode-btn active" id="tabMember" data-mode="member">
+            <span>團員</span>
+          </button>
+          <button type="button" class="mode-btn" id="tabHost" data-mode="host">
+            <span>設定</span>
+          </button>
+        </nav>
+        <a class="topbar-link" href="../index.html">返回工具平台</a>
+      </div>
 
     </div>
   </header>
@@ -53,8 +56,8 @@
       <div class="welcome-badge" id="currentWeekBadge">
         <div class="welcome-star">✳</div>
         <div>
-          <div class="text-xs font-bold text-[#2F6B52]">目前檢討週次</div>
-          <div id="headerWeekLabel" class="text-sm font-black text-[#1E4D3B]">雲端同步中…</div>
+          <div class="text-xs font-bold text-emerald-600">目前檢討週次</div>
+          <div id="headerWeekLabel" class="text-sm font-black text-emerald-700">雲端同步中…</div>
         </div>
       </div>
     </section>
@@ -188,7 +191,7 @@
                 <div id="progressBar" class="progress-fill"></div>
               </div>
             </div>
-            <div class="text-xs font-bold text-[#1E4D3B] mt-4 mb-1">未填寫</div>
+            <div class="text-xs font-bold text-emerald-700 mt-4 mb-1">未填寫</div>
             <div id="rosterList"></div>
           </div>
           <div class="settings-operation-section">
@@ -213,6 +216,7 @@
             <button type="button" class="btn btn-sm btn-primary" id="addMemberBtn">＋ 加入名單</button>
             <button type="button" class="btn btn-sm btn-light" id="syncRosterBtn">↻ 同步名單</button>
           </div>
+          <p id="rosterSyncStatus" class="field-help" role="status" aria-live="polite"></p>
           <div id="participantList" class="participant-grid"></div>
         </section>
       </div>
@@ -364,6 +368,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261229"></script>
+  <script src="app.js?v=20261229-2"></script>
 </body>
 </html>

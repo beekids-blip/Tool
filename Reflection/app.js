@@ -442,8 +442,8 @@
           await importRosterFromCSV(csvText);
         } catch (err) {
           console.warn('Google CSV 同步失敗：', err);
-          statusEl.textContent = '無法連線 Google 試算表，可手動新增成員。';
-          showToast('試算表連線失敗，已保留目前名單並提供手動備援');
+          statusEl.textContent = `無法連線 Google 試算表：${err.message}`;
+          showToast(`同步名單失敗：${err.message}`);
         } finally {
           button.disabled = false;
         }
@@ -658,7 +658,7 @@
         $('headerWeekLabel').textContent = week ? week.name : '尚未建立週次';
 
         const optionsHtml = db.weeks.length
-          ? db.weeks.map((w) => `<option value="${w.id}" ${w.id === week?.id ? 'selected' : ''}>${w.name}</option>`).join('')
+          ? db.weeks.map((w) => `<option value="${escapeHTML(w.id)}" ${w.id === week?.id ? 'selected' : ''}>${escapeHTML(w.name)}</option>`).join('')
           : '<option value="">尚未建立週次</option>';
 
         $('weekSelect').innerHTML = optionsHtml;
@@ -1216,14 +1216,14 @@
             memberFilter = btn.dataset.memberFilter;
             renderMemberSection();
           });
+        });
 
-          document.querySelectorAll('[data-report-filter]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              document.querySelectorAll('[data-report-filter]').forEach((b) => b.classList.remove('active'));
-              btn.classList.add('active');
-              reportFilter = btn.dataset.reportFilter;
-              renderReportSection();
-            });
+        document.querySelectorAll('[data-report-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-report-filter]').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            reportFilter = btn.dataset.reportFilter;
+            renderReportSection();
           });
         });
 

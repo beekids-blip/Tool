@@ -1,23 +1,30 @@
-:root { --honey: #F5B700; --honey-deep: #D99E00; --honey-soft: #FFF1BF; --garden: #1E4D3B; --deep: #143528; --leaf: #2F6B52; --ink: #22302A; --muted: #5B6B62; --paper: #FBFDF8; --mist: #EDF4E8; --line: #D8E3D2; --white: #FFFFFF; --danger: #B84A39; --danger-soft: #FDECE9; --shadow-sm: 0 4px 14px rgba(20, 53, 40, 0.05); --shadow-md: 0 12px 32px rgba(20, 53, 40, 0.08); --shadow-lg: 0 24px 64px rgba(20, 53, 40, 0.22) }
+/* 【色彩與基礎排版】品牌主視覺變數與中文斷行（使用頁面：Reflection/index.html） */
+:root { --honey: #F5B700; --honey-deep: #D99E00; --honey-soft: #FFF1BF; --garden: #1E4D3B; --garden-deep: #143528; --leaf: #2F6B52; --ink: #22302A; --muted: #5B6B62; --paper: #FBFDF8; --mist: #EDF4E8; --line: #D8E3D2; --white: #FFFFFF; --danger: #B84A39; --danger-soft: #FDECE9; --shadow-sm: 0 4px 14px rgba(20, 53, 40, 0.05); --shadow-md: 0 12px 32px rgba(20, 53, 40, 0.08); --shadow-lg: 0 24px 64px rgba(20, 53, 40, 0.22) }
 
 * { box-sizing: border-box }
 
 html { scroll-behavior: smooth; scroll-padding-top: 88px }
-body { margin: 0; background: radial-gradient(circle at top right, rgba(245, 183, 0, 0.09), transparent 36%), radial-gradient(circle at 12% 18%, rgba(47, 107, 82, 0.07), transparent 34%), var(--paper); color: var(--ink); font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased }
+body { margin: 0; background: radial-gradient(circle at top right, rgba(245, 183, 0, 0.09), transparent 36%), radial-gradient(circle at 12% 18%, rgba(47, 107, 82, 0.07), transparent 34%), var(--paper); color: var(--ink); font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; word-break: auto-phrase }
+h1, h2, h3 { text-wrap: balance }
+p { text-wrap: pretty }
 button, input, select, textarea { font-family: inherit }
 button, select, label[for] { cursor: pointer }
+:focus-visible { outline: 2px solid var(--honey); outline-offset: 2px }
 
 /* 頂部導覽列 */
 .topbar { position: sticky; top: 0; z-index: 30; background: rgba(30, 77, 59, 0.96); backdrop-filter: blur(10px); color: var(--white); border-bottom: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 6px 24px rgba(20, 53, 40, 0.16) }
-.topbar-inner { max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+.topbar-inner { max-width: 1160px; min-height: 64px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+.topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.topbar-link { padding: 7px 14px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; background: rgba(255, 255, 255, 0.10); color: #E7F2EA; text-decoration: none; font-size: 12px; font-weight: 700; white-space: nowrap; transition: background 0.15s ease }
+.topbar-link:hover { background: rgba(255, 255, 255, 0.18) }
 .brand { display: flex; align-items: center; gap: 11px; color: var(--honey); font-family: "Fredoka", "Noto Sans TC", sans-serif; font-weight: 700; font-size: 21px; line-height: 1.05; background: transparent; border: 0; padding: 4px 6px 4px 0 }
 .brand > span { display: block; text-align: left; }
-.brand-mark { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0 }
+.brand-mark { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0 }
 .brand small { display: block; margin-top: 3px; padding-left: 0; text-align: left; color: #D7E6DC; font-family: "Noto Sans TC", sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1.6px }
-.mode-switch { display: inline-flex; background: rgba(20, 53, 40, 0.72); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 4px; gap: 4px }
-.mode-btn { border: 0; border-radius: 10px; padding: 8px 16px; font-size: 13px; font-weight: 700; color: #DCE8E0; background: transparent; transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 7px; min-height: 38px }
+.mode-switch { display: inline-flex; background: rgba(20, 53, 40, 0.72); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 4px; gap: 4px }
+.mode-btn { border: 0; border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 700; color: #DCE8E0; background: transparent; transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 7px; min-height: 36px }
 .mode-btn:hover { color: var(--white); background: rgba(255, 255, 255, 0.08) }
-.mode-btn.active { background: var(--honey); color: var(--deep); box-shadow: 0 3px 10px rgba(245, 183, 0, 0.35) }
+.mode-btn.active { background: var(--honey); color: var(--garden-deep); box-shadow: 0 3px 10px rgba(245, 183, 0, 0.35) }
 .live-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #E7F2EA; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600 }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #5EE39A; box-shadow: 0 0 0 3px rgba(94, 227, 154, 0.22); animation: pulseDot 2.2s infinite }
 
@@ -66,11 +73,11 @@ button, select, label[for] { cursor: pointer }
 .badge-neutral { background: #E4ECE5; color: var(--garden) }
 
 /* 按鈕樣式 */
-.btn { border: 0; border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; transition: all 0.16s ease }
+.btn { border: 0; border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; transition: all 0.16s ease }
 .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important }
 .btn-primary { background: var(--garden); color: var(--white); box-shadow: 0 4px 12px rgba(30, 77, 59, 0.2) }
-.btn-primary:hover:not(:disabled) { background: var(--deep); transform: translateY(-1px) }
-.btn-honey { background: var(--honey); color: var(--deep); box-shadow: 0 4px 12px rgba(245, 183, 0, 0.25) }
+.btn-primary:hover:not(:disabled) { background: var(--garden-deep); transform: translateY(-1px) }
+.btn-honey { background: var(--honey); color: var(--garden-deep); box-shadow: 0 4px 12px rgba(245, 183, 0, 0.25) }
 .btn-honey:hover:not(:disabled) { background: #FFCA28; transform: translateY(-1px) }
 .btn-light { background: var(--mist); color: var(--garden); border: 1px solid var(--line) }
 .btn-light:hover:not(:disabled) { background: var(--honey-soft); border-color: #E8CF78 }
@@ -80,7 +87,7 @@ button, select, label[for] { cursor: pointer }
 .current-week-btn:hover:not(:disabled) { background: var(--honey-soft); }
 .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(184, 74, 57, 0.22) }
 .btn-danger-soft:hover:not(:disabled) { background: #FAD8D2 }
-.btn-sm { min-height: 34px; padding: 6px 12px; font-size: 12px; border-radius: 10px }
+.btn-sm { min-height: 34px; padding: 6px 14px; font-size: 12px; border-radius: 999px }
 
 /* 面板標題 */
 .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 22px }
@@ -145,10 +152,9 @@ button, select, label[for] { cursor: pointer }
 .pending-list { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #FFF9E8; color: var(--ink); font-size: 13px; line-height: 1.6 }
 .pending-list.complete { background: #E2F2E7; color: var(--garden); font-weight: 700 }
 .participant-grid { display: grid; gap: 14px; margin-top: 14px }
-.participant-category-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--garden) }
 .participant-category-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px }
 .participant-category-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
-.participant-category-title { margin: 0; }
+.participant-category-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--garden) }
 .participant-select-all { display: inline-flex; align-items: center; gap: 6px; color: var(--garden); font-size: 12px; font-weight: 700; white-space: nowrap }
 .participant-select-all input { accent-color: var(--garden); width: 16px; height: 16px }
 .participant-category-members { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
@@ -189,13 +195,19 @@ dialog .text-input { margin-bottom: 4px }
 dialog button { pointer-events: auto; }
 
 /* 吐司提示 */
-.toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 24px); background: var(--deep); color: var(--white); border: 1px solid rgba(245, 183, 0, 0.35); padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 60; box-shadow: var(--shadow-md); max-width: calc(100% - 32px); text-align: center }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 24px); background: var(--garden-deep); color: var(--white); border: 1px solid rgba(245, 183, 0, 0.35); padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 60; box-shadow: var(--shadow-md); max-width: calc(100% - 32px); text-align: center }
 .toast.show { opacity: 1; transform: translate(-50%, 0) }
 
 /* 頁尾 */
 footer { max-width: 1120px; margin: 0 auto; padding: 0 22px 40px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 12px }
 
-/* RWD 響應式設計 */
+/* 【回饋卡片時間與刪除】同行排列不撐開卡片（使用頁面：Reflection/index.html） */
+.response-meta { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0 }
+.response-meta .response-time { margin-left: 0 }
+.response-delete { width: 18px; height: 18px; padding: 0; flex-shrink: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--danger); color: var(--white); font-size: 10px; font-weight: 900; line-height: 1 }
+.response-delete:hover { background: #963B2D }
+
+/* 【響應式與無障礙】平板／手機版排版與減少動態效果（使用頁面：Reflection/index.html） */
 @media (max-width: 860px) {
   .host-grid { grid-template-columns: 1fr }
   .participant-category-members { grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -224,10 +236,9 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 22px 40px; display: flex;
   .manual-add-row { grid-template-columns: minmax(0, 1fr) max-content max-content; gap: 8px }
   .manual-add-row .btn { padding-left: 8px; padding-right: 8px; font-size: 11px; white-space: nowrap }
   .manual-delete-trigger { font-size: 11px; }
-  .response-time { margin-left: 0; width: 100% }
   .response-card { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 8px 10px; align-items: center; }
   .response-top { display: contents; }
-  .response-time { grid-column: 1 / -1; grid-row: 1; justify-self: end; margin: 0; width: auto; }
+  .response-meta, .response-time { grid-column: 1 / -1; grid-row: 1; justify-self: end; margin: 0; width: auto; }
   .response-author { grid-column: 1; grid-row: 2; }
   .response-top .tag-praise, .response-top .tag-review { grid-column: 2; grid-row: 2; }
   .response-body { grid-column: 3; grid-row: 2; min-width: 0; }
@@ -244,12 +255,6 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 22px 40px; display: flex;
   .history-actions { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
   .history-actions .btn { width: 100% }
 }
-
-/* 回饋時間與刪除鈕：同行排列，尺寸維持在一行文字內不撐開卡片 */
-.response-meta { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0 }
-.response-meta .response-time { margin-left: 0 }
-.response-delete { width: 18px; height: 18px; padding: 0; flex-shrink: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--danger); color: var(--white); font-size: 10px; font-weight: 900; line-height: 1 }
-.response-delete:hover { background: #963B2D }
-@media (max-width: 600px) {
-  .response-meta { grid-column: 1 / -1; grid-row: 1; justify-self: end; margin: 0 }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
 }

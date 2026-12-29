@@ -41,57 +41,6 @@ function clearHistoryCache() {
   } catch (e) {}
 }
 
-function getDefaultAcademicYear(refDate = new Date()) {
-  const y = refDate.getFullYear();
-  const m = refDate.getMonth() + 1;
-  const startYear = m >= 9 ? y : y - 1;
-  return startYear - 1911;
-}
-
-function getSelectedAcademicYear() {
-  const saved = Number(localStorage.getItem(SHARED_STORAGE.ACADEMIC_YEAR) || 0);
-  if (Number.isFinite(saved) && saved >= 100 && saved <= 200) {
-    return saved;
-  }
-  return getDefaultAcademicYear();
-}
-
-function setSelectedAcademicYear(rocYear) {
-  const num = Number(rocYear);
-  if (Number.isFinite(num) && num >= 100 && num <= 200) {
-    localStorage.setItem(SHARED_STORAGE.ACADEMIC_YEAR, String(num));
-  }
-}
-
-function getAcademicYearDateRange(rocYear) {
-  const startYear = Number(rocYear) + 1911;
-  return {
-    startStr: `${startYear}/09/01`,
-    endStr: `${startYear + 1}/08/31`
-  };
-}
-
-function isDateInAcademicYear(dateStr, rocYear) {
-  const norm = String(dateStr || "").trim().replace(/-/g, "/");
-  if (!/^\d{4}\/\d{2}\/\d{2}$/.test(norm)) return false;
-  const { startStr, endStr } = getAcademicYearDateRange(rocYear);
-  return norm >= startStr && norm <= endStr;
-}
-
-function buildAcademicYearOptionsHtml(selectedYear) {
-  const currentDefault = getDefaultAcademicYear();
-  const years = [];
-  const minYear = Math.min(113, currentDefault - 2, selectedYear);
-  const maxYear = Math.max(currentDefault, selectedYear);
-  for (let y = maxYear; y >= minYear; y--) {
-    years.push(y);
-  }
-  return years.map(y => {
-    const label = y === currentDefault ? `${y} 學年度（本學年）` : `${y} 學年度`;
-    return `<option value="${y}" ${y === selectedYear ? "selected" : ""}>${label}</option>`;
-  }).join("");
-}
-
 /* =========================================================
  * 0. 學年度狀態管理（全站共用，9 月～隔年 8 月為一學年度）
  * ========================================================= */
@@ -187,14 +136,14 @@ function renderSharedHeader({
         <img src="../純LOGO_透明.png" alt="${escapeHtml(title)} Logo" class="h-full w-full object-contain" />
       </div>
       <div>
-        <h1 class="text-base font-bold tracking-tight text-stone-900">${escapeHtml(title)}</h1>
+        <h1 class="text-base font-bold tracking-tight text-white">${escapeHtml(title)}</h1>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
       ${extraRightHtml}
       <button id="openDataProcessBtn" type="button"
-        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition whitespace-nowrap">
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#EDF4E8] border border-white/20 transition whitespace-nowrap">
         📂 資料處理
       </button>
       <details class="header-menu relative">
@@ -220,6 +169,11 @@ function renderSharedHeader({
               🚪 登出／清除
             </button>
           </div>
+
+          <a href="../index.html"
+            class="block text-center border-t border-stone-200 pt-2 text-xs font-semibold text-stone-500 hover:text-stone-900 transition">
+            ← 返回工具平台
+          </a>
         </div>
       </details>
     </div>
@@ -547,7 +501,8 @@ function escapeHtml(str) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 /* =========================================================
@@ -611,7 +566,7 @@ function populateGradeSelect(selectId, studentsMap, { includeGroupOptions = true
     : "";
 
   select.innerHTML = `
-    <option value="all">${allLabel}</option>
+    <option value="all">${escapeHtml(allLabel)}</option>
     ${groupHtml}
     ${sortedGrades.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("")}
   `;
