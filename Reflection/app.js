@@ -1,4 +1,4 @@
-(() => {
+    (() => {
       'use strict';
 
       const API_URL = 'https://script.google.com/macros/s/AKfycbzhymqJc5rgA5Wu6QfePJUoX4UV3cBkSBRc5w8wRwcT49hbrXluQkHmDhlyLvhwCdrIFg/exec';
@@ -689,10 +689,12 @@
                 <div class="response-top">
                   <span class="response-author">${escapeHTML(f.author)}</span>
                   <span class="${tagClass}">${symbol} ${escapeHTML(f.kind)}</span>
-                  <time class="response-time" datetime="${escapeHTML(f.createdAt)}">${escapeHTML(formatTimeShort(f.createdAt))}</time>
+                  <div class="response-meta">
+                    <time class="response-time" datetime="${escapeHTML(f.createdAt)}">${escapeHTML(formatTimeShort(f.createdAt))}</time>
+                    ${canDelete ? `<button type="button" class="response-delete" data-delete-feedback="${escapeHTML(f.id)}" aria-label="刪除回饋" title="刪除回饋">✕</button>` : ''}
+                  </div>
                 </div>
                 <p class="response-body">${escapeHTML(f.content)}</p>
-                ${canDelete ? `<button type="button" class="btn btn-sm btn-danger-soft" data-delete-feedback="${escapeHTML(f.id)}">刪除回饋</button>` : ''}
               </article>
             `;
           })
