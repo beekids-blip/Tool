@@ -45,13 +45,13 @@ document.addEventListener("DOMContentLoaded", () => {
     showDownloadXlsx: false,
     showAdminDateControl: true,
     extraMenuButtonsHtml: `
-      <button id="openSundayReportBtn" type="button"
-        class="col-span-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition">
-        📋 主日聚會回報
-      </button>
       <button id="openGuideBtn" type="button"
         class="col-span-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-200 transition">
         📖 使用說明
+      </button>
+      <button id="openSundayReportBtn" type="button"
+        class="col-span-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition">
+        📋 主日聚會回報
       </button>
     `
   });
